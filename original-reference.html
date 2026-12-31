@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HONEY.250T | Official Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #070709;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Motion Background */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 25, 45, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(200, 0, 30, 0.18), transparent 45%),
+        linear-gradient(135deg, #070709 0%, #120608 50%, #070709 100%);
+      animation: bgPulse 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgPulse {
+      0% { filter: brightness(1); transform: scale(1); }
+      100% { filter: brightness(1.15); transform: scale(1.03); }
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 30, 50, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 30, 50, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+    }
+
+    /* Top Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 7, 9, 0.65);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 40, 60, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ffffff, #ff2a44);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(255, 42, 68, 0.3);
+    }
+
+    .brand span {
+      font-size: 0.8rem;
+      color: #b0b0b8;
+      letter-spacing: 1.5px;
+    }
+
+    /* Top-Right 360° 3D Rotating DP */
+    .dp-3d-stage {
+      perspective: 900px;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dp-3d-spinner {
+      width: 70px;
+      height: 70px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rotate360 6s linear infinite;
+    }
+
+    .dp-3d-stage:hover .dp-3d-spinner {
+      animation-play-state: paused;
+    }
+
+    @keyframes rotate360 {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .dp-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid #ff2a44;
+      box-shadow: 0 0 18px rgba(255, 42, 68, 0.65);
+      backface-visibility: hidden;
+      background: #000;
+    }
+
+    .dp-face.back {
+      transform: rotateY(180deg);
+    }
+
+    .dp-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 55px 6% 30px;
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 42, 68, 0.6);
+      background: rgba(255, 42, 68, 0.12);
+      color: #ff6b7d;
+      margin-bottom: 18px;
+      animation: floatUp 1s ease;
+    }
+
+    .hero h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.9rem, 5vw, 3.2rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 span {
+      color: #ff2a44;
+      text-shadow: 0 0 25px rgba(255, 42, 68, 0.5);
+    }
+
+    .hero p {
+      color: #c8c8d2;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      max-width: 650px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #ff1e38, #b8001c);
+      color: #fff;
+      box-shadow: 0 6px 22px rgba(255, 30, 56, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(255, 30, 56, 0.65);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-outline:hover {
+      border-color: #ff2a44;
+      background: rgba(255, 42, 68, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Live Instagram Feed Section */
+    .feed-section {
+      max-width: 1150px;
+      margin: 30px auto 60px;
+      padding: 0 5%;
+    }
+
+    .feed-card {
+      background: rgba(18, 18, 22, 0.72);
+      border: 1px solid rgba(255, 42, 68, 0.3);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .feed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .feed-header h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #4ade80;
+    }
+
+    .live-dot::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+      animation: pulseDot 1.5s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .feed-iframe {
+      width: 100%;
+      height: 680px;
+      border: none;
+      border-radius: 12px;
+      background: #0d0d10;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 5%;
+      color: #8b8b96;
+      font-size: 0.82rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 14px 4%; }
+      .dp-3d-stage { width: 62px; height: 62px; }
+      .dp-3d-spinner { width: 56px; height: 56px; }
+      .feed-iframe { height: 560px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+  <div class="grid-overlay"></div>
+
+  <header>
+    <div class="brand">
+      <h1>HONEY.250T</h1>
+      <span>PULSAR N250 • OFFICIAL</span>
+    </div>
+
+    <!-- Top-Right 360° 3D Rotating DP -->
+    <a href="https://www.instagram.com/honey.250t/" target="_blank" class="dp-3d-stage" title="@honey.250t">
+      <div class="dp-3d-spinner">
+        <div class="dp-face front">
+          <img src="dp.png" alt="HONEY.250T DP">
+        </div>
+        <div class="dp-face back">
+          <img src="dp.png" alt="HONEY.250T DP">
+        </div>
+      </div>
+    </a>
+  </header>
+
+  <section class="hero">
+    <div class="badge">Live Instagram Sync</div>
+    <h2>Ride With <span>HONEY.250T</span></h2>
+    <p>Har naya Instagram post, reel aur ride update yahan automatically live hota hai. Mobile aur PC dono par smooth dark motion experience.</p>
+    <div class="cta-group">
+      <a href="https://www.instagram.com/honey.250t/" target="_blank" class="btn btn-primary">Follow @honey.250t</a>
+      <a href="#feed" class="btn btn-outline">View Live Feed ↓</a>
+    </div>
+  </section>
+
+  <section class="feed-section" id="feed">
+    <div class="feed-card">
+      <div class="feed-header">
+        <h3>Latest Instagram Posts</h3>
+        <span class="live-dot">Auto-Synced</span>
+      </div>
+      <!-- Aapka Elfsight Live Feed -->
+      <iframe
+        src="https://8c1ee27a19514a7aa92b6ae47f747ce5.elf.site"
+        class="feed-iframe"
+        title="HONEY.250T Instagram Feed"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 HONEY.250T • Powered by Free Static Hosting &amp; Live Instagram Feed
+  </footer>
+
+</body>
+</html>
